@@ -1,0 +1,64 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+<style>
+
+
+#left-navbar{
+width:220px;
+background:#2c3e50;
+height:100vh;
+color:white;
+padding-top:20px;
+position:fixed;
+top:0;
+left:0;
+z-index:999;
+overflow-y:auto;
+}
+
+
+#left-navbar a{
+display:block;
+color:white;
+padding:12px 20px;
+text-decoration:none;
+}
+
+#left-navbar a:hover{
+background:#34495e;
+}
+
+
+
+#main {
+margin-left:220px;
+}
+
+#nav-sidebar {
+display: none;
+}
+
+</style>
+{% endblock %}
+
+
+{% block nav-global %}
+
+<div id="left-navbar">
+
+<h2 style="text-align:center;">Admin</h2>
+
+<a href="/admin/">Dashboard</a>
+
+<a href="/admin/normal_signup_page/user/">Users</a>
+
+<a href="/admin/normal_signup_page/user/?user_type__exact=2">Admin</a>
+<a href="/admin/normal_signup_page/location/">Location</a>
+<a href="/admin/normal_signup_page/court/">Court</a>
+<a href="/admin/auth/group/">Groups</a>
+
+</div>
+
+{% endblock %}

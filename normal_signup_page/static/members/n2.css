@@ -1,0 +1,388 @@
+/* ==================== BASE ==================== */
+body {
+    background-color: #F1F3F2;
+    height: auto;
+    height: 350vh;
+}
+
+a {
+    color: crimson;
+    text-decoration: none;
+    margin-top: 5px;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ff0000;
+}
+
+
+/* ==================== NAVBAR (.home-page) ==================== */
+.home-page {
+    height: 100px;
+    width: 94%;
+    padding: 0px 36px;
+    margin-top: 20px;
+    margin-right: 20px;
+    margin-left: 30px;
+    position: absolute;
+    top: 0;
+    left: 10;
+    right: 0;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: flex-end;
+}
+
+.home-page-content {
+    margin-right: 40px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: #22B362;
+    font-weight: bold;
+    padding: 0 16px;
+}
+
+.home-page-content-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-page-content-title h1,
+.home-page-content-title h2 {
+    display: inline-block;
+    padding: 8px 18px;
+    color: #22B362;
+    font-size: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.home-page-content-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px;
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    gap: 10px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    position: relative;
+}
+
+.home-page-content-profile img {
+    width: 100%;
+    height: 100%;
+    margin-top: 8px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.home-page-content-profile:hover .overlay {
+    opacity: 1;
+}
+
+.auth-links {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    margin-right: 8px;
+}
+
+.auth-links a,
+.auth-links span {
+    color: #22B362;
+    font-size: 20px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+
+/* ==================== OVERLAY ==================== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlay span {
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+
+/* ==================== LEFTBOX ==================== */
+.leftbox {
+    height: 100px;
+    width: 94%;
+    padding: 0px 36px;
+    margin-top: 150px;
+    margin-right: 20px;
+    margin-left: 30px;
+    position: absolute;
+    top: 0;
+    left: 10;
+    right: 0;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: flex-start;
+}
+
+
+
+
+/* ==================== MAIN ==================== */
+main {
+    margin-top: 280px;
+}
+
+
+/* ==================== BLOG PAGE ==================== */
+.blog-page {
+    min-height: 300px;
+    height: auto;
+    overflow-y: auto;
+    color: rgb(242, 126, 2);
+}
+
+.blog-page-header {
+    height: 100%;
+    width: 70%;
+    padding: 0px 36px;
+    margin-top: 270px;
+    margin-right: 10px;
+    position: absolute;
+    top: 0;
+    left: 20;
+    right: 20;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    justify-content: flex-start;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
+}
+
+.show-blogs-btn {
+    width: 100px;
+    padding: 14px 20px;
+    margin: 20px 0;
+    display: block;
+    background: linear-gradient(145deg, #1f1f1f, #2c2c2c);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.show-blogs-btn:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: rgb(242, 126, 2);
+}
+
+/* Blog List Table */
+.blog-list table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.blog-list thead {
+    background: #e9ecef;
+}
+
+.blog-list th {
+    padding: 18px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.blog-list td {
+    padding: 18px;
+    font-size: 14px;
+    color: #444;
+    border-top: 1px solid #e5e5e5;
+}
+
+.blog-list tbody tr {
+    background: #f8f9fb;
+}
+
+.blog-list tbody tr:hover {
+    background: #eef1f5;
+    transition: 0.3s;
+}
+
+.blog-list img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.blog-list a {
+    color: #e74c3c;
+    font-weight: 500;
+}
+
+.blog-list a:hover {
+    color: #c0392b;
+}
+
+.editimage {
+    height: 34px;
+    width: 34px;
+    padding: 6px;
+    background: #4da3ff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.editimage:hover {
+    background: #2d8cf0;
+}
+
+
+/* ==================== LOCATION PAGE ==================== */
+.location-page-header {
+    padding: 20px 36px 10px;
+    text-align: center;
+    color: #333;
+}
+
+.show-locations-btn {
+    width: 110px;
+    padding: 14px 20px;
+    margin: 20px 0;
+    display: block;
+    background: linear-gradient(145deg, #1f1f1f, #2c2c2c);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.show-locations-btn:hover {
+    background-color: rgb(242, 126, 2);
+    color: #1c1a1a;
+}
+
+.location-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 30px;
+}
+
+.location-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.location-card:hover {
+    transform: translateY(-6px);
+}
+
+.card-image {
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #18c26e;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rating {
+    color: #f4a300;
+}
+
+.address {
+    color: #666;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.court-type {
+    font-size: 13px;
+    color: #444;
+}
+
+.court-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #0077ff;
+    text-decoration: none;
+    font-weight: 500;
+}

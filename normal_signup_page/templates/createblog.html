@@ -1,0 +1,9 @@
+<h2>Create Blog</h2>
+<form method="post" action="{% url 'create_blog_view' %}">
+    {% csrf_token %}
+    <label for="blog_title">Blog Title:</label>
+    <input type="text" name="blog_title" id="blog_title" required>
+    <label for="blog_content">Blog Content:</label>
+    <textarea name="blog_content" id="blog_content" required></textarea>
+    <button type="submit">Create Blog</button>
+</form>

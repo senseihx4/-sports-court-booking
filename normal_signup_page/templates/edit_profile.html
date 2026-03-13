@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    {% load static %}
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'members/n1.css' %}">
+</head>
+
+<body>
+
+<div class="navbar">
+   <h3>Welcome {{ request.user.username }}</h3 >
+
+<form method="POST" action="{% url 'update_profile' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    
+    <div class="profile-section">
+
+        <div class="profilepic">
+            {% if user.profile_picture %}
+                <img src="{{ user.profile_picture.url }}">
+            {% else %}
+                <img src="https://www.pngall.com/wp-content/uploads/5/Profile-PNG-High-Quality-Image.png" alt="Default Profile Picture">
+            {% endif %}
+        </div>
+
+        <div class="pfbutton">
+            <input class="choosepf" type="file" name="profile_picture" id="324">
+            <label class="label" for="324">Upload</label>
+        </div>
+
+    </div>
+
+
+    
+    <div class="form-section">
+
+        <input class="namecard" type="text" name="first_name" placeholder="First name" value="{{ user.first_name }}">
+        <input class="namecard" type="text" name="last_name" placeholder="Last name" value="{{ user.last_name }}">
+        <input class="namecard" type="date" id="123" name="date_of_birth" value="{{ user.date_of_birth }}">
+        <label class="label" for="123">date</label>
+        <input class="namecard" type="number" name="age" placeholder="Age" value="{{ user.age }}">
+
+        <br><br>
+        <button class="button" type="submit">Update Profile</button>
+
+    </div>
+
+</form>
+
+</div>
+
+</body>
+</html>

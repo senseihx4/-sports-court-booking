@@ -1,0 +1,21 @@
+UserID,MovieID,MovieName,Genre,Rating,Timestamp
+1,101,The Shawshank Redemption,Drama,4.5,2023-01-12 14:32
+1,102,The Godfather,Crime,4.3,2023-01-15 18:20
+2,101,The Shawshank Redemption,Drama,3.9,2023-01-13 09:45
+2,103,The Dark Knight,Action,4.9,2023-01-16 20:10
+3,104,Pulp Fiction,Crime,3.1,2023-01-14 17:00
+3,105,Forrest Gump,Drama/Comedy,4.4,2023-01-18 11:30
+4,102,The Godfather,Crime,5,2023-01-15 19:00
+4,106,Inception,Sci-Fi,4.2,2023-01-17 22:10
+5,103,The Dark Knight,Action,4.8,2023-01-16 20:45
+5,107,The Matrix,Sci-Fi,4.8,2023-01-18 10:00
+6,105,Forrest Gump,Drama/Comedy,4.9,2023-01-19 13:20
+6,108,Gladiator,Action,3.4,2023-01-20 16:45
+7,101,The Shawshank Redemption,Drama,4.6,2023-01-12 15:10
+7,106,Inception,Sci-Fi,3.9,2023-01-17 22:50
+8,107,The Matrix,Sci-Fi,5,2023-01-18 10:30
+8,104,Pulp Fiction,Crime,4.7,2023-01-14 17:50
+9,102,The Godfather,Crime,4.6,2023-01-15 18:50
+9,108,Gladiator,Action,4.8,2023-01-20 17:20
+10,103,The Dark Knight,Action,4.1,2023-01-16 21:00
+10,105,Forrest Gump,Drama/Comedy,4.4,2023-01-18 11:50

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  {% load static %}
+  <title>User Management</title>
+  <link rel="stylesheet" href="{% static 'members/n2.css' %}">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1 { margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background-color: #4a90d9; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    .badge { padding: 3px 8px; border-radius: 4px; font-size: 12px; color: white; }
+    .badge-superadmin { background-color: #e74c3c; }
+    .badge-admin { background-color: #e67e22; }
+    .badge-user { background-color: #27ae60; }
+    .back-link { display: inline-block; margin-bottom: 15px; color: #4a90d9; text-decoration: none; }
+    .edit-link { color: #4a90d9; }
+    .messages { margin-bottom: 15px; }
+    .messages li { list-style: none; padding: 10px; background: #d4edda; border-radius: 4px; color: #155724; }
+  </style>
+</head>
+<body>
+
+  <a class="back-link" href="{% url 'home_page' %}">&larr; Back to Home</a>
+  <h1>All Users</h1>
+
+  {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Role</th>
+        <th>Verified</th>
+        <th>Active</th>
+        <th>Staff</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          {% if user.first_name or user.last_name %}
+            {{ user.first_name }} {{ user.last_name }}
+          {% elif user.username %}
+            {{ user.username }}
+          {% else %}
+            —
+          {% endif %}
+        </td>
+        <td>{{ user.phone_number|default:"—" }}</td>
+        <td>
+          {% if user.user_type == 1 %}
+            <span class="badge badge-superadmin">SuperAdmin</span>
+          {% elif user.user_type == 2 %}
+            <span class="badge badge-admin">Admin</span>
+          {% else %}
+            <span class="badge badge-user">User</span>
+          {% endif %}
+        </td>
+        <td>{{ user.is_verified|yesno:"Yes,No" }}</td>
+        <td>{{ user.is_active|yesno:"Yes,No" }}</td>
+        <td>{{ user.is_staff|yesno:"Yes,No" }}</td>
+        <td><a class="edit-link" href="{% url 'edit_user' user.id %}">Edit</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9">No users found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Virtual environment
+../bin/
+../lib/
+../lib64/
+../include/
+../Include/
+../Lib/
+../Scripts/
+../pyvenv.cfg
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Django
+*.sqlite3
+*.log
+media/
+staticfiles/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

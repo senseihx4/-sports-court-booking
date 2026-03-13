@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  {% load static %}
+  <title>Courts</title>
+  <link rel="stylesheet" href="{% static 'members/n2.css' %}">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1 { margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }         
+    th { background-color: #4a90d9; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    .back-link { display: inline-block; margin-bottom: 15px; color: #4a90d9; text-decoration: none; }
+    .edit-link { color: #4a90d9; }
+    .delete-link { color: red; }
+    .messages { margin-bottom: 15px; }
+    .messages li { list-style: none; padding: 10px; background: #d4edda; border-radius: 4px; color: #155724; }
+    img { border-radius: 4px; }
+  </style>
+</head>
+
+<body>
+
+<a class="back-link" href="{% url 'home_page' %}">&larr; Back to Home</a>
+
+<h1>All Courts</h1>
+
+{% if messages %}
+<ul class="messages">
+  {% for message in messages %}
+  <li>{{ message }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Location</th>
+      <th>Court Number</th>
+      <th>Court Fee</th>
+      <th>Court Image</th>
+      <th>Tax Percentage</th>
+      <th>Opening Time</th>
+      <th>Closing Time</th>
+      <th>Availability</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+  {% for court in courts %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ court.location }}</td>
+    <td>{{ court.court_number }}</td>
+    <td>{{ court.court_fee|default:"—" }}</td>
+
+    <td>
+      {% if court.court_image %}
+        <img src="{{ court.court_image.url }}" width="80" height="60">
+      {% else %}
+        No Image
+      {% endif %}
+    </td>
+
+    <td>{{ court.tax_percentage }}%</td>
+    <td>{{ court.opening_time }}</td>
+    <td>{{ court.closing_time }}</td>
+    <td>{{ court.availability }}</td>
+
+    <td>
+      {% if court.availability %}
+        <a class="edit-link" href="{% url 'book_court' court.id %}">Book Now</a>
+      {% else %}
+        <span style="color: gray;">Booked</span>
+      {% endif %}
+    </td>
+  </tr>
+
+  {% empty %}
+  <tr>
+    <td colspan="10">No courts found.</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+
+</table>
+
+</body>
+</html>

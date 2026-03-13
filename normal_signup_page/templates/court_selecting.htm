@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  {% load static %}
+  <title>Courts</title>
+  <link rel="stylesheet" href="{% static 'members/n2.css' %}">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1 { margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }         
+    th { background-color: #4a90d9; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    .back-link { display: inline-block; margin-bottom: 15px; color: #4a90d9; text-decoration: none; }
+    .edit-link { color: #4a90d9; }
+    .delete-link { color: red; }
+    .messages { margin-bottom: 15px; }
+    .messages li { list-style: none; padding: 10px; background: #d4edda; border-radius: 4px; color: #155724; }
+    img { border-radius: 4px; }
+  </style>
+</head>
+
+<body>
+
+    <a class="back-link" href="{% url 'user_list' %}">&larr; Back to User List</a>
+    <h1>Edit User: {{ user_obj.email }}</h1>
+  
+    <form method="post">
+      {% csrf_token %}
+  
+      {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {% if field.field.widget.input_type == 'checkbox' %}
+          <div class="checkbox-row">
+            {{ field }}
+          </div>
+        {% else %}
+          {{ field }}
+        {% endif %}
+        {% if field.errors %}
+          <span class="field-error">{{ field.errors|join:", " }}</span>
+        {% endif %}
+      {% endfor %}
+  
+      <button type="submit">Save Changes</button>
+    </form>
+
+
+</body>
+</html>

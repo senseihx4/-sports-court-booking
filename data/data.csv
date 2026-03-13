@@ -1,0 +1,9 @@
+Date,Product,City,Region,Price,Quantity,Sales_Amount,Salesperson
+2025-01-02,Laptop,Delhi,North,55000,3,55000,Amit
+2025-01-03,Mouse,Mumbai,South,400,5,800,Riya
+2025-01-05,Keyboard,Kolkata,East,1500,7,1500,Karan
+2025-01-06,Monitor,Pune,West,12000,8,12000,Sneha
+2025-01-07,Laptop,Delhi,North,85000,9,55000,Amit
+2025-01-09,Mouse,Kolkata,East,400,4,400,Karan
+2025-01-10,Keyboard,Mumbai,South,1500,3,3000,Riya
+2025-01-12,Monitor,Pune,West,12000,5,24000,Sneha

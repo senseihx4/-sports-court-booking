@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>update  page</title>
+</head>
+
+<body>
+
+<div style="text-align:center; background-color: lightblue; padding:20px;">
+    <h1>Update blog</h1>
+<br/>
+    <form action="{% url 'update_blogs' blog.id %}" method="POST" enctype="multipart/form-data">
+
+     {% csrf_token %}
+     {{ form.as_p }}
+     <br/>
+     <input type ="submit" value="update">
+    </form>
+
+</div>
+
+</body>
+</html>
