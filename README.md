@@ -2,7 +2,7 @@
 
 A full-stack court reservation web app built with **Django**. Users can browse available sports courts, view open time slots, and book sessions — simulating real-world sports facility management platforms like BookMyShow Sports or Playo.
 
----
+--- 
 
 ## ✨ Features
 
